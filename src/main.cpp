@@ -1,11 +1,7 @@
-#define GLEW_STATIC
-#define GLFW_STATIC
-
 #include <iostream>
 #include <stdlib.h>
 #include <vector>
 #include "libraries.h"
-#include "utils.h"
 #define numVAOs 1
 #define numVBOs 2
 
@@ -45,6 +41,7 @@ void setupVertices(void) {
 	};
 
 	// Generate + Bind: Arrays and Buffers
+	
 	glGenVertexArrays(1, vao);
 	glBindVertexArray(vao[0]);
 	glGenBuffers(numVBOs, vbo);
@@ -56,7 +53,7 @@ void setupVertices(void) {
 
 // Method to Initialize OpenGL window
 void init(GLFWwindow* window) {
-	renderingProgram = Utils::createShaderProgram("vertShader.glsl", "fragShader.glsl");
+	renderingProgram = Utils::createShaderProgram("rendering/shaders/vertShader.glsl", "rendering/shaders/fragShader.glsl");
 	cameraX = 0.0f; cameraY = 0.0f; cameraZ = 420.0f;
 	cubeLocX = 0.0f; cubeLocX = -2.0f; cubeLocZ = 0.0f;
 	setupVertices();
@@ -128,7 +125,7 @@ int main() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	GLFWwindow* window = glfwCreateWindow(600, 600, "PL3DGE", NULL, NULL);
 	glfwMakeContextCurrent(window);
-	if (glewInit() != GLEW_OK) { exit(EXIT_FAILURE); }
+	// if (glewInit() != GLEW_OK) { exit(EXIT_FAILURE); }
 	glfwSwapInterval(1);
 
 	// Initialize Window

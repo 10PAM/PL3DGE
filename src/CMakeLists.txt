@@ -1,12 +1,22 @@
-#cmake_minimum_required(version 3.10)
-#project(OpenGLApp)
+cmake_minimum_required(VERSION 3.26.0)
+project(PL3DGE VERSION 1.0.0)
+cmake_policy(SET CMP0074 NEW)
+cmake_policy(SET CMP0091 NEW)
+# set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
-#find_package(OpenGL REQUIRED)
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+find_package(OpenGL REQUIRED)
+find_package(GLFW3 REQUIRED)
 
-#find_package(glfw3 REQUIRED)
+add_executable(PL3DGE 
+	main.cpp 
+	glad.c
+)
 
-#include_directories(E:\Proprietary\Game_Engines\PL3DGE)
+if(MSVC)
+    target_link_options(PL3DGE PRIVATE "$<$<CONFIG:Debug>:/NODEFAULTLIB:MSVCRT>")
+endif()
 
-#add_executable(OpenGLApp src/main.cpp src/glad.c)
+target_include_directories(PL3DGE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
-#target_link_libraries(OpenGLApp PRIVATE OpenGL:GL glfw)
+target_link_libraries(PL3DGE ${GLFW3_LIBRARY} OpenGL::GL)
