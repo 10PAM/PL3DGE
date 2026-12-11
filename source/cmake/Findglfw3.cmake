@@ -17,7 +17,7 @@
 set( _glfw3_HEADER_SEARCH_DIRS
 "/usr/include"
 "/usr/local/include"
-"${CMAKE_SOURCE_DIR}/includes"
+"${CMAKE_SOURCE_DIR}/include"
 "E:/Proprietary/Game_Engine_Libraries/GLFW/include" )
 set( _glfw3_LIB_SEARCH_DIRS
 "/usr/lib"
