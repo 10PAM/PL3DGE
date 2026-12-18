@@ -1,0 +1,7 @@
+# ninja log v7
+20	38	8193449023103026	clean	4657a475079c8ec1
+49	547	8193449023966899	CMakeFiles/PL3DGE.dir/source/glad.c.obj	64dbce94f958022d
+40	793	8193449023851317	CMakeFiles/PL3DGE.dir/source/include/utils/utils.cpp.obj	7c1fb391feeece20
+27	1135	8193449023702737	CMakeFiles/PL3DGE.dir/source/main.cpp.obj	f39ac2e6c97a6ad8
+57	542	8193449024039008	CMakeFiles/PL3DGE.dir/source/include/PL3DGE/PL3DGE.cpp.obj	a2526a68dbadc02e
+1136	1502	8193449034839862	PL3DGE.exe	599ba4fd632715f3
