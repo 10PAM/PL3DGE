@@ -1,0 +1,12 @@
+#pragma once
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <string>
+#include <fstream>
+#include <cmath>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <utils/utils.h>
+#include <PL3DGE/PL3DGE.h>
+#include <PL3DGE/common.h>
