@@ -7,6 +7,21 @@
 #include <glm/gtc/type_ptr.hpp>
 #define numVAOs 1
 #define numVBOs 2
+#define STB_IMAGE_IMPLEMENTATION
+#include <stb/stb_image.h>
+
+// Window Icon setup via GLFW and stb_image.h
+void Utils::setWindowIcon(GLFWwindow* window, const char* iconPath) {
+	GLFWimage images[1];
+
+	// Force 4 channels (RGBA) as required by GLFW
+	images[0].pixels = stbi_load(iconPath, &images[0].width, &images[0].height, 0, 4);
+
+	if (images[0].pixels) {
+		glfwSetWindowIcon(window, 1, images);
+		stbi_image_free(images[0].pixels);
+	}
+}
 
 // Camera Properties
 float cameraX, cameraY, cameraZ;

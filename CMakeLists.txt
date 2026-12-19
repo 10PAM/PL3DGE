@@ -18,7 +18,7 @@ add_executable(PL3DGE
 	"source/include/PL3DGE/PL3DGE.cpp" 
     "Neon-Vista/source/neon-vista.cpp" 
     "Neon-Vista/source/include/initialize/inititalize.cpp"
-)
+ "source/vendors/include/stb/stb_image.h")
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
 
@@ -27,6 +27,12 @@ add_custom_command(TARGET PL3DGE POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/source/rendering"
         "$<TARGET_FILE_DIR:PL3DGE>/source/rendering"
     COMMENT "Copying rendering assets to build directory..."
+)
+
+add_custom_command(TARGET PL3DGE POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_SOURCE_DIR}/source/media"
+    "$<TARGET_FILE_DIR:PL3DGE>/source/media"
 )
 
 if(MSVC)
