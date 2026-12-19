@@ -12,26 +12,25 @@ namespace PL3DGE {
 	int windowTargetWidth = 0;
 	int windowTargetHeight = 0;
 
-	namespace Core {
+	bool Core::initialize(API api, WindowedMode windowMode, const std::string& title) {
 		// Returns true if initialized; false otherwise
-		bool initialize(API api, WindowedMode windowMode, const std::string& title) {
-			graphicsAPI = api;
-			windowTitle = title;
+		graphicsAPI = api;
+		windowTitle = title;
 
-			// Sets up GLFW Window
-			if (!glfwInit()) {
-				glfwTerminate();
-				return false;
-			}
+		// Sets up GLFW Window
+		if (!glfwInit()) {
+			glfwTerminate();
+			return false;
+		}
 
-			glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-			glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-			glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-			GLFWwindow* window = glfwCreateWindow(600, 600, title.c_str(), NULL, NULL);
+		GLFWwindow* window = glfwCreateWindow(600, 600, title.c_str(), NULL, NULL);
 
-			// Set Dark Window Bar
-			#ifdef _WIN32
+		// Set Dark Window Bar
+		#ifdef _WIN32
 				HWND hwnd = glfwGetWin32Window(window);
 				BOOL useDarkMode = TRUE;
 
@@ -39,42 +38,41 @@ namespace PL3DGE {
 
 				COLORREF titleBarColor = 0x00000000;
 				DwmSetWindowAttribute(hwnd, 35, &titleBarColor, sizeof(titleBarColor));
-			#endif
+		#endif
 
-			if (!window) {
-				glfwTerminate();
-				return false;
-			}
-			// Sets the Icon of the Window
-			Utils::setWindowIcon(window, "source/media/images/icons/pl3dge/PL3DGE_icon.png");
-			glfwMakeContextCurrent(window);
+		if (!window) {
+			glfwTerminate();
+			return false;
+		}
+		// Sets the Icon of the Window
+		Utils::setWindowIcon(window, "source/media/images/icons/pl3dge/PL3DGE_icon.png");
+		glfwMakeContextCurrent(window);
 
-			if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-				std::cout << "GLAD initialization failed!" << std::endl;
-				return false;
-			}
-			glfwSwapInterval(1);
+		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+			std::cout << "GLAD initialization failed!" << std::endl;
+			return false;
+		}
+		glfwSwapInterval(1);
 
-			// Initialize Window
-			if (!Utils::init(window)) {
-				glfwDestroyWindow(window);
-				glfwTerminate();
-				return false;
-			}
-
-			// Game Loop
-			while (!glfwWindowShouldClose(window)) {
-				Utils::display(window, glfwGetTime());
-				glfwSwapBuffers(window);
-				glfwPollEvents();
-			}
-
-			// Deallocate Memory
+		// Initialize Window
+		if (!Utils::init(window)) {
 			glfwDestroyWindow(window);
 			glfwTerminate();
-			exit(EXIT_SUCCESS);
-
-			return true;
+			return false;
 		}
+
+		// Game Loop
+		while (!glfwWindowShouldClose(window)) {
+			Utils::display(window, glfwGetTime());
+			glfwSwapBuffers(window);
+			glfwPollEvents();
+		}
+
+		// Deallocate Memory
+		glfwDestroyWindow(window);
+		glfwTerminate();
+		exit(EXIT_SUCCESS);
+
+		return true;
 	}
 }

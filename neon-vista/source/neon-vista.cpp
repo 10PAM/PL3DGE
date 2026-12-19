@@ -4,9 +4,3 @@
 
 #include <initialize/initialize.h>
 #include <utils/utils.h>
-
-/*
-static int NeonVista() {
-	NeonVista::initia
-	Utils::outLog("Initializing...");
-}*/

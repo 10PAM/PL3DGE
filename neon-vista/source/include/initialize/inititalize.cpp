@@ -2,23 +2,21 @@
 #include <utils/utils.h>
 
 // Initialization method
-bool NeonVista::initialize() {
 
-	if (1 != 1) {
-		return false;
+namespace NeonVista {
+	namespace World
+	{
+		bool Player::initialize() {
+			return true;
+		}
+
+		namespace Controls {
+
+		}
+
 	}
 
-	Utils::outLog("Initialized successfully...");
-
-	return true;
-}
-
-// Default constructor
-NeonVista::NeonVista() {
-
-}
-
-// Default destructor
-NeonVista::~NeonVista() {
-
+	bool Core::initialize() {
+		return true;
+	}
 }

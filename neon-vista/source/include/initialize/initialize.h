@@ -1,17 +1,24 @@
-/*
-	Copyright 2026 Piceno LLC
-*/
+#pragma once
+#include <string>
 
-namespace Game {
-	namespace World{
+// Contains central namespace for NeonVista
+namespace NeonVista {
+	namespace World {
+		
+		class Player {
+		public:
+			std::string name = "";
 
+			bool initialize();
+		};
+
+		namespace Controls {
+
+		}
 	}
+
+	class Core {
+	public:
+		bool initialize();
+	};
 }
-
-class NeonVista {
-public:
-	NeonVista();
-	~NeonVista();
-
-	bool initialize();
-};
