@@ -5,8 +5,8 @@ cmake_policy(SET CMP0091 NEW)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_MODULE_PATH 
-${CMAKE_MODULE_PATH} 
-"${CMAKE_CURRENT_SOURCE_DIR}/source/cmake"
+    ${CMAKE_MODULE_PATH} 
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/cmake"
 )
 find_package(OpenGL REQUIRED)
 find_package(GLFW3 REQUIRED)
@@ -15,7 +15,9 @@ add_executable(PL3DGE
 	source/main.cpp 
 	source/include/utils/utils.cpp
 	source/glad.c
-	 "source/include/PL3DGE/PL3DGE.cpp" 
+	"source/include/PL3DGE/PL3DGE.cpp" 
+    "Neon-Vista/source/neon-vista.cpp" 
+    "Neon-Vista/source/include/initialize/inititalize.cpp"
 )
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
@@ -32,10 +34,12 @@ if(MSVC)
 endif()
 
 target_include_directories(PL3DGE PRIVATE 
-"${CMAKE_CURRENT_SOURCE_DIR}/source/include"
-"${CMAKE_CURRENT_SOURCE_DIR}/source/vendors/include")
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/vendors/include"
+     "Neon-Vista/source/include/"
+)
 
 target_link_libraries(PL3DGE 
-${GLFW3_LIBRARY} 
-OpenGL::GL
+    ${GLFW3_LIBRARY} 
+    OpenGL::GL
 )
