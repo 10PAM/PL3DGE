@@ -5,10 +5,13 @@
 #include <GLM/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#define numVAOs 1
-#define numVBOs 2
+
+// STB Image
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb/stb_image.h>
+
+#define numVAOs 1
+#define numVBOs 2
 
 // Window Icon setup via GLFW and stb_image.h
 void Utils::setWindowIcon(GLFWwindow* window, const char* iconPath) {
@@ -27,6 +30,7 @@ void Utils::setWindowIcon(GLFWwindow* window, const char* iconPath) {
 float cameraX, cameraY, cameraZ;
 float cubeLocX, cubeLocY, cubeLocZ;
 
+// Rendering variables
 GLuint renderingProgram;
 GLuint vao[numVAOs];
 GLuint vbo[numVBOs];
@@ -35,9 +39,9 @@ GLuint vbo[numVBOs];
 GLuint vLoc, pLoc;
 int width, height;
 float aspect;
-glm::mat4 pMat, vMat, mMat, mvMat, tMat, rMat;
+glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
 
-// Method to Setup Vertices
+// Sets up rendering item vertices
 static void setupVertices(void) {
 
 	// Cube
@@ -71,7 +75,6 @@ static void setupVertices(void) {
 std::string Utils::readShaderSource(const char* filePath) {
 	std::string content;
 	std::ifstream fileStream(filePath, std::ios::in);
-
 	std::string line = "";
 
 	if (!fileStream || !fileStream.is_open()) {
@@ -83,17 +86,17 @@ std::string Utils::readShaderSource(const char* filePath) {
 		content.append(line + "\n");
 	}
 
-	std::cout << content;
 	fileStream.close();
 	return content;
 }
 
-GLuint Utils::createShaderProgram(const char* vp, const char* fp) {
+// Creates a shader program with vertex and fragment file path
+GLuint Utils::createShaderProgram(const char* vertexPath, const char* fragmentPath) {
 	GLuint vShader = glCreateShader(GL_VERTEX_SHADER);
 	GLuint fShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-	std::string vertShaderStr = readShaderSource(vp);
-	std::string fragShaderStr = readShaderSource(fp);
+	std::string vertShaderStr = readShaderSource(vertexPath);
+	std::string fragShaderStr = readShaderSource(fragmentPath);
 
 	const char* vertShaderSrc = vertShaderStr.c_str();
 	const char* fragShaderSrc = fragShaderStr.c_str();
@@ -112,7 +115,7 @@ GLuint Utils::createShaderProgram(const char* vp, const char* fp) {
 	return vfProgram;
 } 
 
-// Method to Initialize OpenGL window
+// Initializes GLFW window
 bool Utils::init(GLFWwindow* window) {
 	renderingProgram = createShaderProgram("source/rendering/shaders/vertShader.glsl", "source/rendering/shaders/fragShader.glsl");
 	cameraX = 0.0f; cameraY = 0.0f; cameraZ = 420.0f;
@@ -122,7 +125,7 @@ bool Utils::init(GLFWwindow* window) {
 }
 
 
-// Method to Display OpenGL Window
+// Display GLFW Window
 void Utils::display(GLFWwindow* window, double currentTime) {
 
 	// Clear Buffer Bits
@@ -147,21 +150,21 @@ void Utils::display(GLFWwindow* window, double currentTime) {
 	for (int i = 0; i < 24; ++i) {
 
 		// Time Factor
-		float tf = (float)currentTime + i;
+		float timeFactor = (float) currentTime + i;
 
 		// Use Current Time to Computer Different Translation in x, y, and z
-		tMat = glm::translate(glm::mat4(1.0f), glm::vec3(sin(0.35f * tf) * 8.0f, cos(0.52f * tf) * 8.0f, sin(0.7f * tf) * 8.0f));
+		transformMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(sin(0.35f * timeFactor) * 8.0f, cos(0.52f * timeFactor) * 8.0f, sin(0.7f * timeFactor) * 8.0f));
 
-		rMat = glm::rotate(glm::mat4(1.0f), 1.75f * tf, glm::vec3(0.0f, 1.0f, 0.0f));
-		rMat = glm::rotate(rMat, 1.75f * tf, glm::vec3(1.0f, 0.0f, 0.0f));
-		rMat = glm::rotate(rMat, 1.75f * tf, glm::vec3(0.0f, 0.0f, 1.0f));
-		mMat = tMat * rMat;
+		rotationMatrix = glm::rotate(glm::mat4(1.0f), 1.75f * timeFactor, glm::vec3(0.0f, 1.0f, 0.0f));
+		rotationMatrix = glm::rotate(rotationMatrix, 1.75f * timeFactor, glm::vec3(1.0f, 0.0f, 0.0f));
+		rotationMatrix = glm::rotate(rotationMatrix, 1.75f * timeFactor, glm::vec3(0.0f, 0.0f, 1.0f));
+		mMat = transformMatrix * rotationMatrix;
 		mvMat = vMat * mMat;
 
 		// Copy Perspective and MV matrices to coressponding uniform Variables
 		glUniformMatrix4fv(vLoc, 1, GL_FALSE, glm::value_ptr(vMat));
-		tf = ((float)currentTime);
-		glUniform1f(glGetUniformLocation(renderingProgram, "tf"), (float)tf);
+		timeFactor = ((float) currentTime);
+		glUniform1f(glGetUniformLocation(renderingProgram, "tf"), (float)timeFactor);
 		glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(pMat));
 
 		// Associate VBO with the Corresponding Vertex Attribute in the Vertex Shader
@@ -178,7 +181,7 @@ void Utils::display(GLFWwindow* window, double currentTime) {
 	}
 }
 
-// Output Shader Log
+// Outputs shader log
 void Utils::printShaderLog(GLuint shader) {
 	int len = 0;
 	int chWrittn = 0;
@@ -192,7 +195,7 @@ void Utils::printShaderLog(GLuint shader) {
 	}
 }
 
-// Output Program Log
+// Output program log
 void Utils::printProgramLog(int program)
 {
 	int len = 0;
@@ -207,7 +210,7 @@ void Utils::printProgramLog(int program)
 	}
 }
 
-// Check for OpenGL Errors
+// Checks for OpenGL errors
 bool Utils::checkOpenGLError()
 {
 	bool foundError = false;

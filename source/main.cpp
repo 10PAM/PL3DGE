@@ -1,10 +1,3 @@
-#include <iostream>
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-#include <string>
-#include <fstream>
-#include <cstdlib>
-#include <cmath>
 #include <PL3DGE/PL3DGE.h>
 #include <PL3DGE/common/enums.h>
 
