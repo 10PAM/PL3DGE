@@ -9,13 +9,10 @@ namespace NeonVista {
 		bool Player::initialize() {
 			return true;
 		}
-
 		namespace Controls {
 
 		}
-
 	}
-
 	bool Core::initialize() {
 		return true;
 	}
