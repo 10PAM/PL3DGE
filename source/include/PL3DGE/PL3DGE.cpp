@@ -7,15 +7,7 @@
 // Initializes PL3DGE
 namespace PL3DGE {
 
-	API graphicsAPI = API::UNDEFINED;
-	std::string windowTitle;
-	int windowTargetWidth = 0;
-	int windowTargetHeight = 0;
-
 	bool Core::initialize(API api, WindowedMode windowMode, const std::string& title) {
-		// Returns true if initialized; false otherwise
-		graphicsAPI = api;
-		windowTitle = title;
 
 		// Sets up GLFW Window
 		if (!glfwInit()) {
@@ -27,7 +19,9 @@ namespace PL3DGE {
 		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-		GLFWwindow* window = glfwCreateWindow(600, 600, title.c_str(), NULL, NULL);
+		//GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+
+		GLFWwindow* window = glfwCreateWindow(1920, 1080, title.c_str(), NULL, NULL);
 
 		// Set Dark Window Bar
 		#ifdef _WIN32
@@ -40,11 +34,13 @@ namespace PL3DGE {
 				DwmSetWindowAttribute(hwnd, 35, &titleBarColor, sizeof(titleBarColor));
 		#endif
 
+
 		if (!window) {
 			glfwTerminate();
 			return false;
 		}
-		// Sets the Icon of the Window
+
+		// Sets the icon of the window
 		Utils::setWindowIcon(window, "source/media/images/icons/pl3dge/PL3DGE_icon.png");
 		glfwMakeContextCurrent(window);
 
