@@ -1,5 +1,5 @@
-#include <PL3DGE/PL3DGE.h>
-#include <PL3DGE/common/enums.h>
+#include <PL3DGE.h>
+#include <common/enums.h>
 #include <string>
 #include <utilities/utilities.h>
 #include <iostream>

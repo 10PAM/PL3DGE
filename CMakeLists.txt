@@ -12,10 +12,10 @@ find_package(OpenGL REQUIRED)
 find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
-	source/main.cpp 
+	"source/neon-vista.cpp" 
 	source/include/utilities/utilities.cpp
 	source/glad.c
-	"source/include/PL3DGE/PL3DGE.cpp" 
+	"source/include/PL3DGE.cpp" 
     "Neon-Vista/source/neon-vista.cpp" 
     "Neon-Vista/source/include/initialize/inititalize.cpp"
 )
