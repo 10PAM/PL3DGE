@@ -1,8 +1,9 @@
-#include <PL3DGE.h>
-#include <common/enums.h>
-#include <string>
-#include <utilities/utilities.h>
 #include <iostream>
+#include <core/PL3DGE.h>
+#include <utilities/utilities.h>
+#include <utilities/enums.h>
+#include <string>
+#include <cstdlib>
 
 // Initializes PL3DGE
 using namespace PL3DGE::Utilities;
@@ -52,7 +53,7 @@ namespace PL3DGE {
 		glfwSwapInterval(1);
 
 		// Initialize Window
-		if (!PL3DGE::Utilities::init(window)) {
+		if (!PL3DGE::Utilities::initializeWindow(window)) {
 			glfwDestroyWindow(window);
 			glfwTerminate();
 			return false;

@@ -4,8 +4,8 @@
 	About: Runs Neon Vista via PL3DGE
 */
 
-#include <PL3DGE.h>
-#include <common/enums.h>
+#include <core/PL3DGE.h>
+#include <utilities/enums.h>
 
 // Game (Neon Vista)
 #include <initialize/initialize.h>

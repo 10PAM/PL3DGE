@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include <common/enums.h>
+#include <utilities/enums.h>
 
 // Defines PL3DGE's core logic design
 namespace PL3DGE {

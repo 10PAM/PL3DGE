@@ -118,7 +118,7 @@ namespace PL3DGE {
 		}
 
 		// Initializes GLFW window
-		bool PL3DGE::Utilities::init(GLFWwindow* window) {
+		bool PL3DGE::Utilities::initializeWindow(GLFWwindow* window) {
 			renderingProgram = createShaderProgram("source/rendering/shaders/vertShader.glsl", "source/rendering/shaders/fragShader.glsl");
 			cameraX = 0.0f; cameraY = 0.0f; cameraZ = 420.0f;
 			cubeLocX = 0.0f; cubeLocX = -2.0f; cubeLocZ = 0.0f;

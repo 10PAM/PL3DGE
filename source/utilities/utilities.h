@@ -19,19 +19,16 @@ namespace PL3DGE {
 		std::string readShaderSource(const char* filePath);
 
 		// Initialization methods
-		bool init(GLFWwindow* window);
+		bool initializeWindow(GLFWwindow* window);
 		void display(GLFWwindow* window, double currentTime);
 		void setWindowIcon(GLFWwindow* window, const char* iconPath);
 
-		// Method to Output Shader Log
+		// Outputting logs
 		void printShaderLog(GLuint shader);
-
 		void outLog(const char* logText);
-
-		// Method to Output Program Log
 		void printProgramLog(int prog);
 
-		// Method to Output OpenGL Errorrs
+		// Checking for OpenGL Errorrs
 		bool checkOpenGLError();
 	}
 }

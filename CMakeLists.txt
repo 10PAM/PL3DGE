@@ -13,12 +13,12 @@ find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
 	"source/neon-vista.cpp" 
-	source/include/utilities/utilities.cpp
+	source/utilities/utilities.cpp
 	source/glad.c
-	"source/include/PL3DGE.cpp" 
+	"source/core/PL3DGE.cpp" 
     "Neon-Vista/source/neon-vista.cpp" 
     "Neon-Vista/source/include/initialize/inititalize.cpp"
-)
+ "source/rendering/renderer.h")
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
 
@@ -40,7 +40,7 @@ if(MSVC)
 endif()
 
 target_include_directories(PL3DGE PRIVATE 
-    "${CMAKE_CURRENT_SOURCE_DIR}/source/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/source"#/source/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/source/vendors/include"
      "Neon-Vista/source/include/"
 )
