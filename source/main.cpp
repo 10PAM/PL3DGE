@@ -5,6 +5,7 @@
 #include <initialize/initialize.h>
 
 // Method of Entry 
+using namespace PL3DGE;
 int main() {
 
 	// Initialize PL3DGE

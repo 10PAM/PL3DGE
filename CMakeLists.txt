@@ -13,12 +13,12 @@ find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
 	source/main.cpp 
-	source/include/utils/utils.cpp
+	source/include/utilities/utilities.cpp
 	source/glad.c
 	"source/include/PL3DGE/PL3DGE.cpp" 
     "Neon-Vista/source/neon-vista.cpp" 
     "Neon-Vista/source/include/initialize/inititalize.cpp"
- "source/vendors/include/stb/stb_image.h")
+)
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
 

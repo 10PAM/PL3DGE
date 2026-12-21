@@ -1,10 +1,12 @@
 #include <PL3DGE/PL3DGE.h>
 #include <PL3DGE/common/enums.h>
 #include <string>
-#include <utils/utils.h>
+#include <utilities/utilities.h>
 #include <iostream>
 
 // Initializes PL3DGE
+using namespace PL3DGE::Utilities;
+
 namespace PL3DGE {
 
 	bool Core::initialize(API api, WindowedMode windowMode, const std::string& title) {
@@ -34,14 +36,13 @@ namespace PL3DGE {
 				DwmSetWindowAttribute(hwnd, 35, &titleBarColor, sizeof(titleBarColor));
 		#endif
 
-
 		if (!window) {
 			glfwTerminate();
 			return false;
 		}
 
 		// Sets the icon of the window
-		Utils::setWindowIcon(window, "source/media/images/icons/pl3dge/PL3DGE_icon.png");
+		PL3DGE::Utilities::setWindowIcon(window, "source/media/images/icons/pl3dge/PL3DGE_icon.png");
 		glfwMakeContextCurrent(window);
 
 		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -51,7 +52,7 @@ namespace PL3DGE {
 		glfwSwapInterval(1);
 
 		// Initialize Window
-		if (!Utils::init(window)) {
+		if (!PL3DGE::Utilities::init(window)) {
 			glfwDestroyWindow(window);
 			glfwTerminate();
 			return false;
@@ -59,7 +60,7 @@ namespace PL3DGE {
 
 		// Game Loop
 		while (!glfwWindowShouldClose(window)) {
-			Utils::display(window, glfwGetTime());
+			PL3DGE::Utilities::display(window, glfwGetTime());
 			glfwSwapBuffers(window);
 			glfwPollEvents();
 		}
