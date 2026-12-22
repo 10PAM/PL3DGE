@@ -16,106 +16,67 @@
 namespace PL3DGE {
 	namespace Utilities {
 		// Window Icon setup via GLFW and stb_image.h
-		void PL3DGE::Utilities::setWindowIcon(GLFWwindow* window, const char* iconPath) {
-			GLFWimage images[1];
+		namespace Windowing {
+			void PL3DGE::Utilities::Windowing::setWindowIcon(GLFWwindow* window, const char* iconPath) {
+				GLFWimage images[1];
 
-			// Force 4 channels (RGBA) as required by GLFW
-			images[0].pixels = stbi_load(iconPath, &images[0].width, &images[0].height, 0, 4);
+				// Force 4 channels (RGBA) as required by GLFW
+				images[0].pixels = stbi_load(iconPath, &images[0].width, &images[0].height, 0, 4);
 
-			if (images[0].pixels) {
-				glfwSetWindowIcon(window, 1, images);
-				stbi_image_free(images[0].pixels);
+				if (images[0].pixels) {
+					glfwSetWindowIcon(window, 1, images);
+					stbi_image_free(images[0].pixels);
+				}
 			}
-		}
 
-		// Camera Properties
-		float cameraX, cameraY, cameraZ;
-		float cubeLocX, cubeLocY, cubeLocZ;
+			PL3DGE::Utilities::Windowing::Window() {
+				// Camera Properties
+				float cameraX, cameraY, cameraZ;
+				float cubeLocX, cubeLocY, cubeLocZ;
 
-		// Rendering variables
-		GLuint renderingProgram;
-		GLuint vao[numVAOs];
-		GLuint vbo[numVBOs];
+				// Rendering variables
+				GLuint renderingProgram;
+				GLuint vao[numVAOs];
+				GLuint vbo[numVBOs];
 
-		// Allocate variables used in display() function
-		GLuint vLoc, pLoc;
-		int width, height;
-		float aspect;
-		glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
+				// Allocate variables used in display() function
+				GLuint vLoc, pLoc;
+				int width, height;
+				float aspect;
+				glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
 
-		// Sets up rendering item vertices
-		static void setupVertices(void) {
+				// Sets up rendering item vertices
+				static void setupVertices(void) {
 
-			// Cube
-			float vertexPositions[108] = {
-				-1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f,
-				-1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f,
-				1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, -1.0f
+					// Cube
+					float vertexPositions[108] = {
+						-1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f,
+						1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f,
+						1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
+						1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
+						1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+						-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+						-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
+						-1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
+						-1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f,
+						1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f,
+						-1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f,
+						1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, -1.0f
+					};
+
+					// Generate + Bind: Arrays and Buffers
+
+					glGenVertexArrays(1, vao);
+					glBindVertexArray(vao[0]);
+					glGenBuffers(numVBOs, vbo);
+
+					glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
+					glBufferData(GL_ARRAY_BUFFER, sizeof(vertexPositions), vertexPositions, GL_STATIC_DRAW);
+
+				}
 			};
-
-			// Generate + Bind: Arrays and Buffers
-
-			glGenVertexArrays(1, vao);
-			glBindVertexArray(vao[0]);
-			glGenBuffers(numVBOs, vbo);
-
-			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
-			glBufferData(GL_ARRAY_BUFFER, sizeof(vertexPositions), vertexPositions, GL_STATIC_DRAW);
-
 		}
 
-		// Method to Read Shader Source
-		std::string PL3DGE::Utilities::readShaderSource(const char* filePath) {
-			std::string content;
-			std::ifstream fileStream(filePath, std::ios::in);
-			std::string line = "";
-
-			if (!fileStream || !fileStream.is_open()) {
-				return "";
-			}
-
-			while (!fileStream.eof()) {
-				std::getline(fileStream, line);
-				content.append(line + "\n");
-			}
-
-			fileStream.close();
-			return content;
-		}
-
-		// Creates a shader program with vertex and fragment file path
-		GLuint PL3DGE::Utilities::createShaderProgram(const char* vertexPath, const char* fragmentPath) {
-			GLuint vShader = glCreateShader(GL_VERTEX_SHADER);
-			GLuint fShader = glCreateShader(GL_FRAGMENT_SHADER);
-
-			std::string vertShaderStr = readShaderSource(vertexPath);
-			std::string fragShaderStr = readShaderSource(fragmentPath);
-
-			const char* vertShaderSrc = vertShaderStr.c_str();
-			const char* fragShaderSrc = fragShaderStr.c_str();
-
-			glShaderSource(vShader, 1, &vertShaderSrc, NULL);
-			glShaderSource(fShader, 1, &fragShaderSrc, NULL);
-
-			glCompileShader(vShader);
-			glCompileShader(fShader);
-
-			GLuint vfProgram = glCreateProgram();
-			glAttachShader(vfProgram, vShader);
-			glAttachShader(vfProgram, fShader);
-			glLinkProgram(vfProgram);
-
-			return vfProgram;
-		}
 
 		// Initializes GLFW window
 		bool PL3DGE::Utilities::initializeWindow(GLFWwindow* window) {

@@ -11,24 +11,26 @@
 
 namespace PL3DGE {
 	namespace Utilities {
-		// Shader methods
-		GLuint createShaderProgram(const char* vp, const char* fp);
-		GLuint createShaderProgram(const char* vp, const char* gp, const char* fp);
-		GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* fp);
-		GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* gp, const char* fp);
-		std::string readShaderSource(const char* filePath);
+		namespace Windowing {
+			class Window {
+			public:
+				// Initialize GLFW window
+				bool initialize(GLFWwindow* window);
+				void display(GLFWwindow* window, double currentTime);
+				void setWindowIcon(GLFWwindow* window, const char* iconPath);
+			};
+		}
 
-		// Initialization methods
-		bool initializeWindow(GLFWwindow* window);
-		void display(GLFWwindow* window, double currentTime);
-		void setWindowIcon(GLFWwindow* window, const char* iconPath);
+		namespace OpenGL {
+			// Checking for OpenGL Errorrs
+			bool checkOpenGLError();
+		}
 
-		// Outputting logs
-		void printShaderLog(GLuint shader);
-		void outLog(const char* logText);
-		void printProgramLog(int prog);
-
-		// Checking for OpenGL Errorrs
-		bool checkOpenGLError();
+		namespace Logger {
+			// Outputting logs
+			void printShaderLog(GLuint shader);
+			void outLog(const char* logText);
+			void printProgramLog(int prog);
+		}
 	}
 }
