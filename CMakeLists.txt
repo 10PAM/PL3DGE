@@ -18,7 +18,7 @@ add_executable(PL3DGE
 	"source/core/PL3DGE.cpp" 
     "Neon-Vista/source/neon-vista.cpp" 
     "Neon-Vista/source/include/initialize/inititalize.cpp"
- "source/rendering/renderer.cpp")
+ "source/rendering/renderer.cpp" "source/windowing/Windowing.h" "source/windowing/Windowing.cpp")
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
 
