@@ -10,7 +10,11 @@ find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
     "source/neon-vista.cpp" 
+<<<<<<<<< Temporary merge branch 1
+	"source/glad.c"
+=========
     "source/rendering/glad.c"
+>>>>>>>>> Temporary merge branch 2
 	"source/utilities/utilities.cpp"
     "source/rendering/renderer.cpp" 
     "source/windowing/windowing.cpp"
