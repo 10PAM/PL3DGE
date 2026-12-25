@@ -44,11 +44,11 @@ int main() {
 	glfwSwapInterval(1);
 
 	// Creates rendering manager using shader paths
-	ShaderManager* shaderProgram = PL3DGE::Rendering::ShaderManager().initialize(vertexShaderPath, fragmentShaderPath);
+	Renderer* renderer = PL3DGE::Rendering::Renderer().initialize(vertexShaderPath, fragmentShaderPath);
 
 	// Game Loop
 	while (!glfwWindowShouldClose(window.getWindow())) {
-		shaderProgram->render(window.getWindow(), glfwGetTime());
+		renderer->render(window.getWindow(), glfwGetTime());
 		glfwSwapBuffers(window.getWindow());
 		glfwPollEvents();
 	}

@@ -16,7 +16,7 @@ using namespace PL3DGE::Utilities;
 namespace PL3DGE {
 	namespace Rendering {
 
-		ShaderManager* ShaderManager::initialize(const char* vertexShaderPath, const char* fragmentShaderPath) {
+		Renderer* Renderer::initialize(const char* vertexShaderPath, const char* fragmentShaderPath) {
 			renderingProgram = createShaderProgram(vertexShaderPath, fragmentShaderPath);
 			cameraX = 0.0f; cameraY = 0.0f; cameraZ = 420.0f;
 			cubeLocX = 0.0f; cubeLocX = -2.0f; cubeLocZ = 0.0f;
@@ -48,20 +48,20 @@ namespace PL3DGE {
 			return this;
 		}
 
-		ShaderManager::ShaderManager() {
+		Renderer::Renderer() {
 
 		}
 
-		ShaderManager::~ShaderManager() {
+		Renderer::~Renderer() {
 
 		}
 
 		// Initializes GLFW window
-		GLuint ShaderManager::getRenderScene() {
+		GLuint Renderer::getRenderScene() {
 			return this->renderingProgram;
 		}
 
-		void ShaderManager::render(GLFWwindow* window, double currentTime) {
+		void Renderer::render(GLFWwindow* window, double currentTime) {
 
 			// Clear Buffer Bits
 			glClear(GL_DEPTH_BUFFER_BIT);
@@ -117,7 +117,7 @@ namespace PL3DGE {
 
 		//namespace ShaderManager {
 			// Creates a shader program with vertex and fragment file path
-		GLuint ShaderManager::createShaderProgram(const char* vertexPath, const char* fragmentPath) {
+		GLuint Renderer::createShaderProgram(const char* vertexPath, const char* fragmentPath) {
 			GLuint vShader = glCreateShader(GL_VERTEX_SHADER);
 			GLuint fShader = glCreateShader(GL_FRAGMENT_SHADER);
 
@@ -144,19 +144,19 @@ namespace PL3DGE {
 
 
 		// Create shader program with vertex, g?, and fragment shader files
-		GLuint ShaderManager::createShaderProgram(const char* vertexPath, const char* gp, const char* fragmentPath)
+		GLuint Renderer::createShaderProgram(const char* vertexPath, const char* gp, const char* fragmentPath)
 		{
 			return GLuint();
 		}
 
 		// Create shader program with vertex, tCS?, tES?, and fragment shader files
-		GLuint ShaderManager::createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* fp)
+		GLuint Renderer::createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* fp)
 		{
 			return GLuint();
 		}
 
 		// Creates shader program with vertex, tCS, tES, gp, and fragment shader files
-		GLuint ShaderManager::createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* gp, const char* fp)
+		GLuint Renderer::createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* gp, const char* fp)
 		{
 			return GLuint();
 		}

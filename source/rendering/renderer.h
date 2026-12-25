@@ -7,11 +7,11 @@
 
 namespace PL3DGE {
 	namespace Rendering {
-		class ShaderManager {
+		class Renderer {
 			// Shader methods
 		public:
-			ShaderManager();
-			~ShaderManager();
+			Renderer();
+			~Renderer();
 
 			float cameraX, cameraY, cameraZ;
 			float cubeLocX, cubeLocY, cubeLocZ;
@@ -27,7 +27,7 @@ namespace PL3DGE {
 			float aspect;
 			glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
 
-			ShaderManager* initialize(const char* vertexShaderPath, const char* fragmentShaderPath);
+			Renderer* initialize(const char* vertexShaderPath, const char* fragmentShaderPath);
 
 			GLuint createShaderProgram(const char* vp, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* gp, const char* fp);
