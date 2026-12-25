@@ -13,14 +13,12 @@ find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
 	"source/neon-vista.cpp" 
-	source/utilities/utilities.cpp
-	source/glad.c
-	"source/core/PL3DGE.cpp" 
-    "Neon-Vista/source/neon-vista.cpp" 
-    "Neon-Vista/source/include/initialize/inititalize.cpp"
-     "source/rendering/renderer.cpp" 
-     "source/windowing/windowing.h" 
-     "source/windowing/windowing.cpp"
+	"source/utilities/utilities.cpp"
+	"source/glad.c"
+    "source/rendering/renderer.cpp" 
+    "source/windowing/windowing.cpp"
+    "neon-vista/source/neon-vista.cpp" 
+    "neon-vista/source/world/inititalize.cpp"
 )
 
 set(VENDORS_DIR "${CMAKE_SOURCE_DIR}/vendors")
@@ -45,7 +43,7 @@ endif()
 target_include_directories(PL3DGE PRIVATE 
     "${CMAKE_CURRENT_SOURCE_DIR}/source"#/source/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/source/vendors/include"
-     "Neon-Vista/source/include/"
+    "${CMAKE_CURRENT_SOURCE_DIR}/neon-vista/source/world"
 )
 
 target_link_libraries(PL3DGE 
