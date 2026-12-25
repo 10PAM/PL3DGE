@@ -1,5 +1,6 @@
-#include <GLFW/glfw3.h>
+#pragma once
 #include <utilities/enums.h>
+#include <GLFW/glfw3.h>
 namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {

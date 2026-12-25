@@ -1,8 +1,6 @@
 #include <windowing/windowing.h>
-#include <utilities/utilities.h>
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
-#include <glad/glad.h>
 // STB Image
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb/stb_image.h>
@@ -16,15 +14,10 @@
 #endif
 #include <Windows.h>
 
-using namespace PL3DGE::Utilities;
-using namespace PL3DGE::Rendering;
-
 namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
-
 			Window::Window() {}
-
 			Window::~Window() {}
 
 			void Window::setWindowIcon(GLFWwindow* window, const char* iconPath) {
@@ -39,9 +32,8 @@ namespace PL3DGE {
 				}
 			}
 
-			GLFWwindow* Window::getWindow()
-			{
-				return nullptr;
+			GLFWwindow* Window::getWindow() {
+				return this->window;
 			}
 
 			bool Window::initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {

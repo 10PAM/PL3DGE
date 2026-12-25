@@ -4,13 +4,15 @@
 	About: Runs Neon Vista via PL3DGE
 */
 
-#include <windowing/windowing.h>
 #include <rendering/renderer.h>
+#include <windowing/windowing.h>
 #include <utilities/utilities.h>
 #include <utilities/enums.h>
-#include <world/initialize.h>
+#include <initialize/initialize.h> // Neon Vista source
+#include <cstdlib>
+#include <GLFW/glfw3.h>
+#include <glad/glad.h>
 
-using namespace PL3DGE;
 using namespace PL3DGE::Rendering;
 using namespace PL3DGE::Utilities;
 
@@ -31,9 +33,6 @@ int main() {
 	const char* vertexShaderPath = "source/rendering/shaders/vertShader.glsl";
 	const char* fragmentShaderPath = "source/rendering/shaders/fragShader.glsl";
 
-	// Creates rendering manager using shader paths
-	ShaderManager* shaderProgram = PL3DGE::Rendering::ShaderManager().initialize(vertexShaderPath, fragmentShaderPath);
-
 	window.setWindowIcon(window.getWindow(), "source/media/images/icons/pl3dge/PL3DGE_icon.png");
 	glfwMakeContextCurrent(window.getWindow());
 
@@ -41,7 +40,11 @@ int main() {
 		PL3DGE::Utilities::Logger::outLog("GLAD initialization failed!");
 		return false;
 	}
+
 	glfwSwapInterval(1);
+
+	// Creates rendering manager using shader paths
+	ShaderManager* shaderProgram = PL3DGE::Rendering::ShaderManager().initialize(vertexShaderPath, fragmentShaderPath);
 
 	// Game Loop
 	while (!glfwWindowShouldClose(window.getWindow())) {
