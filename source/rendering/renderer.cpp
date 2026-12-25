@@ -1,16 +1,14 @@
 #include <rendering/renderer.h>
 #include <utilities/utilities.h>
 #include <glad/glad.h>
-#include <glm/glm.hpp>
-#include <string>
-#include <fstream>
 #include <GLFW/glfw3.h>
-#include <GLM/fwd.hpp>
 #include <GLM/glm.hpp>
+#include <GLM/fwd.hpp>
+#include <GLM/detail/qualifier.hpp>
+#include <glm/ext/matrix_clip_space.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <GLM/ext/matrix_transform.inl>
-#include <GLM/ext/matrix_clip_space.inl>
+#include <string>
 #include <cmath>
 
 using namespace PL3DGE::Utilities;
@@ -164,9 +162,17 @@ namespace PL3DGE {
 		}
 
 		namespace OpenGL {
+			// Checks for OpenGL errors
 			bool checkOpenGLError()
 			{
-				return false;
+				bool foundError = false;
+				int glErr = glGetError();
+				while (glErr != GL_NO_ERROR) {
+					PL3DGE::Utilities::Logger::outLog("glError: " + glErr);
+					foundError = true;
+					glErr = glGetError();
+				}
+				return foundError;
 			}
 		}
 	}

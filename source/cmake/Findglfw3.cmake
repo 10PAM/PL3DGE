@@ -15,9 +15,9 @@
 # Cmake file from: https://github.com/daw42/glslcookbook
 
 set( _glfw3_HEADER_SEARCH_DIRS
-"${CMAKE_SOURCE_DIR}/source/vendors/include/GLFW")
+"${CMAKE_SOURCE_DIR}/external/include/GLFW")
 set( _glfw3_LIB_SEARCH_DIRS
-"${CMAKE_SOURCE_DIR}/source/vendors/libraries/GLFW/lib-vc2022")
+"${CMAKE_SOURCE_DIR}/external/libraries/GLFW/lib-vc2022")
 
 # Search for the header
 FIND_PATH(GLFW3_INCLUDE_DIR "glfw3.h"
