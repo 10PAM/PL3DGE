@@ -10,7 +10,6 @@ find_package(GLFW3 REQUIRED)
 
 add_executable(PL3DGE 
     "source/neon-vista.cpp" 
-    "source/rendering/glad.c"
 	"source/utilities/utilities.cpp"
     "source/rendering/renderer.cpp" 
     "source/windowing/windowing.cpp"
