@@ -17,16 +17,11 @@ using namespace PL3DGE::Utilities;
 
 int main() {
 
-	// Neon Vista's shader paths
-	const char* vertexShaderPath = "source/rendering/shaders/vertexShader.glsl";
-	const char* fragmentShaderPath = "source/rendering/shaders/fragmentShader.glsl";
-
 	// Create rendering window
 	PL3DGE::Windowing::GLFW::Window window = PL3DGE::Windowing::GLFW::Window();
 	if (!window.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
 		return -1;
 	}
-
 	window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
 
 	// Create renderer
