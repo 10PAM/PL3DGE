@@ -32,6 +32,8 @@ namespace PL3DGE {
 			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
 			// Default window clear color
 			glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+			glEnable(GL_DEPTH_TEST);
+			glDepthFunc(GL_LEQUAL);
 			// Default camera position
 			moveCamera(0, 0, 0);
 			// glfwSwapInterval => vsync: 0 = off; 1 = on;
@@ -41,11 +43,28 @@ namespace PL3DGE {
 
 		// Draws a mesh using provided vertex positioning data
 		void Renderer::drawMesh(float* vertexPositions[]) {
+
+			// Cube
+			float vertexPositionsA[108] = {
+				-1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f,
+				1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f,
+				1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
+				1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
+				1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+				-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+				-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
+				-1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
+				-1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f,
+				1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f,
+				-1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f,
+				1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, -1.0f
+			};
+
 			glGenVertexArrays(1, vao);
 			glBindVertexArray(vao[0]);
 			glGenBuffers(numVBOs, vbo);
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
-			glBufferData(GL_ARRAY_BUFFER, sizeof(*vertexPositions), *vertexPositions, GL_STATIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, sizeof(vertexPositionsA), vertexPositionsA, GL_STATIC_DRAW);
 		}
 
 		// Move's the rendering camera to specified position
@@ -106,8 +125,6 @@ namespace PL3DGE {
 
 				// Adjust OpenGL settings and draw model
 				glDrawArraysInstanced(GL_TRIANGLES, 0, 36, 100000);
-				glEnable(GL_DEPTH_TEST);
-				glDepthFunc(GL_LEQUAL);
 				glDrawArrays(GL_TRIANGLES, 0, 36);
 			}
 		}
@@ -129,16 +146,7 @@ namespace PL3DGE {
 			glCompileShader(vShader);
 			glCompileShader(fShader);
 
-			while (glGetError() != GL_NO_ERROR); // testing
-
 			GLuint vfProgram = glCreateProgram();
-
-			GLenum error = glGetError(); // testing
-
-			if (vfProgram == 0 || error != GL_NO_ERROR) { // check testing
-				Logger::outLog("Shader program error?");
-			}
-
 			glAttachShader(vfProgram, vShader);
 			glAttachShader(vfProgram, fShader);
 			glLinkProgram(vfProgram);

@@ -363,5 +363,3 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/source/windowing/Windowing.cpp
-/source/windowing/Windowing.h
