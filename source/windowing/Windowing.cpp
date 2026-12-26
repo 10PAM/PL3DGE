@@ -20,14 +20,17 @@ namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
 
+			// PL3DGE window default destructor
 			Window::Window() {
 				this->window = nullptr;
 			}
 
+			// PL3DGE window reference 
 			Window::~Window() {
 				delete this->window;
 			}
 
+			// Initialize GLFW window
 			bool Window::initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {
 
 				// Sets up GLFW Window
@@ -64,6 +67,7 @@ namespace PL3DGE {
 				return true;
 			}
 
+			// Set GLFW window's icon
 			void Window::setWindowIcon(const char* iconPath) const {
 				GLFWimage images[1];
 
@@ -76,8 +80,36 @@ namespace PL3DGE {
 				}
 			}
 
+			// GLFW window reference
 			GLFWwindow* Window::getWindow() {
 				return this->window;
+			}
+
+			// GLFW window closing checker
+			int Window::shouldClose()
+			{
+				return glfwWindowShouldClose(this->window);
+			}
+
+			// GLFW window swap buffers method
+			void Window::swapBuffers() {
+				glfwSwapBuffers(this->window);
+			}
+
+			// GLFW window event polling
+			void Window::pollEvents() {
+				glfwPollEvents();
+			}
+
+			// GLFW window time context
+			double Window::time() {
+				return glfwGetTime();
+			}
+
+			void Window::destroy() {
+				// Deallocate Memory
+				glfwDestroyWindow(this->window);
+				glfwTerminate();
 			}
 		}
 	}

@@ -4,68 +4,20 @@
 	About: Runs Neon Vista via PL3DGE
 */
 
-#include <rendering/renderer.h>
-#include <windowing/windowing.h>
-#include <utilities/utilities.h>
+#include <motor/PL3DGE.h>
 #include <utilities/enums.h>
 #include <initialize/initialize.h> // Neon Vista source
-#include <GLFW/glfw3.h>
-#include <cstdlib>
-
-using namespace PL3DGE::Rendering;
-using namespace PL3DGE::Utilities;
 
 int main() {
-
 	// Create rendering window
-	PL3DGE::Windowing::GLFW::Window window = PL3DGE::Windowing::GLFW::Window();
-	if (!window.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
+	PL3DGE::Motor pl3dge = PL3DGE::Motor();
+	if (!pl3dge.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
 		return -1;
 	}
-	window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
-
-	// Create renderer
-	PL3DGE::Rendering::Renderer renderer = PL3DGE::Rendering::Renderer();
-	if (!renderer.initialize(window.getWindow())) {
-		return -1;
-	}
+	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
 
 	// Initialize Neon Vista's gameplay
-	if (!NeonVista::Core().initialize()) {
+	if (!NeonVista::Core().initialize(&pl3dge)) {
 		return -1;
 	}
-
-	// Cube
-	float vertexPositions[108] = {
-				-1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f,
-				-1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f,
-				1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, -1.0f
-	};
-	float* pointer_vertexPositions = vertexPositions;
-	renderer.drawMesh(&pointer_vertexPositions);
-
-	// Creates rendering manager using shader paths
-	// renderer.initialize()
-	renderer.moveCamera(0.0f, 0.0f, 420.0f);
-
-	// Game Loop
-	while (!glfwWindowShouldClose(window.getWindow())) {
-		renderer.render(glfwGetTime());
-		glfwSwapBuffers(window.getWindow());
-		glfwPollEvents();
-	}
-
-	// Deallocate Memory
-	glfwDestroyWindow(window.getWindow());
-	glfwTerminate();
-	exit(EXIT_SUCCESS);
 }

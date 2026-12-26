@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <motor/PL3DGE.h>
 
 // Contains central namespace for NeonVista
 namespace NeonVista {
@@ -14,6 +15,6 @@ namespace NeonVista {
 	}
 	class Core {
 	public:
-		bool initialize();
+		bool initialize(PL3DGE::Motor* pl3dge);
 	};
 }

@@ -14,7 +14,7 @@ add_executable(PL3DGE
 	"source/utilities/utilities.cpp"
     "source/rendering/renderer.cpp" 
     "source/windowing/windowing.cpp"
-    "neon-vista/source/world/initialize/initialize.cpp" "source/physics/physics.h" "source/physics/physics.cpp" "source/audio/audio.h" "source/audio/audio.cpp")
+    "neon-vista/source/world/initialize/initialize.cpp" "source/physics/physics.h" "source/physics/physics.cpp" "source/audio/audio.h" "source/audio/audio.cpp" "source/motor/PL3DGE.h" "source/motor/PL3DGE.cpp" "source/motor/configs.h")
 
 add_custom_command(TARGET PL3DGE POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

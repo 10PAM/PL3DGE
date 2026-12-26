@@ -8,7 +8,6 @@
 namespace PL3DGE {
 	namespace Rendering {
 		class Renderer {
-			// Shader methods
 		public:
 			GLFWwindow* window;
 

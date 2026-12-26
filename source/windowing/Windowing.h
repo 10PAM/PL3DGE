@@ -18,6 +18,16 @@ namespace PL3DGE {
 				void setWindowIcon(const char* iconPath) const;
 				// GLFW window reference
 				GLFWwindow* getWindow();
+				// GLFW window closing checker
+				int shouldClose();
+				// GLFW window swap buffers method
+				void swapBuffers();
+				// GLFW window buffer swapping
+				void pollEvents();
+				// GLFW window time context
+				double time();
+				// Cleans up window
+				void destroy();
 			};
 		}
 	}
