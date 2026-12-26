@@ -6,8 +6,10 @@ PL3DGE is a general multipurpose 3D game engine made to be "lightweight" like it
 
 # Features  
 - Programmed in C++  
-- Graphics API: OpenGL  
+- Graphics API(s): OpenGL, Vulkan 
 - Audio API: OpenAL (Open Audio Library)
+- Physics: In-house custom physics
+- Rendering: In-house custom rendering
 
 # AI Policy  
 As AI continues to expand exponentially, PL3DGE's pledge is to refrain from source development using AI, and strives for key development refraining from complete AI use and/or AI integration via agentic coding. Despite setbacks that may arise from this, Piceno strives to be a company that takes into consideration the true need for human software engineers when developing software.
