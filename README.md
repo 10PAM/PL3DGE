@@ -12,7 +12,7 @@ PL3DGE is a general multipurpose 3D game engine made to be "lightweight" like it
 - Rendering: In-house custom rendering
 
 # AI Policy  
-As AI continues to expand exponentially, PL3DGE's pledge is to refrain from source development using AI as much as possible, and strives for key development refraining from complete AI use and/or AI integration via agentic coding. Despite setbacks that may arise from this, Piceno strives to be a company that takes into consideration the true need for human software engineers when developing software.
+As AI continues to expand exponentially, PL3DGE's pledge is to refrain from source development using AI as much as possible, and strives for key development refraining from complete AI use and/or AI integration via agentic coding. Despite setbacks that may arise from this, Piceno strives to be a company that takes into consideration the true need for human software engineers when it comes to developing critical software.
 
 # Running a Custom Game (game.cpp as entry point) via PL3DGE
 ```cpp
