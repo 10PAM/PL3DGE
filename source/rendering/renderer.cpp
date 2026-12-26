@@ -1,6 +1,6 @@
+#include <glad/glad.h>
 #include <rendering/renderer.h>
 #include <utilities/utilities.h>
-#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <GLM/glm.hpp>
 #include <GLM/fwd.hpp>
@@ -16,17 +16,19 @@ using namespace PL3DGE::Utilities;
 namespace PL3DGE {
 	namespace Rendering {
 
-		bool Renderer::initialize() {
+		bool Renderer::initialize(GLFWwindow* window) {
+			this->window = window;
+
 			// Default shaders (fallbacK)
 			const char* fallbackVertexShader = "source/rendering/shaders/vertexShader.glsl";
 			const char* fallbackFragmentShader = "source/rendering/shaders/fragmentShader.glsl";
-			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
 			moveCamera(0, 0, 0);
 			glfwSwapInterval(1);
 			if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 				PL3DGE::Utilities::Logger::outLog("GLAD initialization failed!");
 				return false;
 			}
+			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
 			return true;
 		}
 
@@ -34,9 +36,8 @@ namespace PL3DGE {
 			glGenVertexArrays(1, vao);
 			glBindVertexArray(vao[0]);
 			glGenBuffers(numVBOs, vbo);
-
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
-			glBufferData(GL_ARRAY_BUFFER, sizeof(vertexPositions), vertexPositions, GL_STATIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, sizeof(&vertexPositions), &vertexPositions, GL_STATIC_DRAW);
 		}
 
 		void Renderer::moveCamera(int positionX, int positionY, int positionZ) {
@@ -50,7 +51,7 @@ namespace PL3DGE {
 			return this->renderingProgram;
 		}
 
-		void Renderer::render(GLFWwindow* window, double currentTime) {
+		void Renderer::render(double currentTime) {
 
 			// Clear Buffer Bits
 			glClear(GL_DEPTH_BUFFER_BIT);
@@ -64,7 +65,7 @@ namespace PL3DGE {
 			pLoc = glGetUniformLocation(renderingProgram, "p_matrix");
 
 			// Build Perspective Matrix
-			glfwGetFramebufferSize(window, &width, &height);
+			glfwGetFramebufferSize(this->window, &width, &height);
 			aspect = (float)width / (float)height;
 			pMat = glm::perspective(1.0472f, aspect, 0.1f, 1000.0f); // 1.0472 radians = 60 degrees
 

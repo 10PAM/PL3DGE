@@ -1,5 +1,5 @@
-#include <windowing/windowing.h>
 #include <utilities/utilities.h>
+#include <windowing/windowing.h>
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
 // STB Image
@@ -13,7 +13,6 @@
 #include <dwmapi.h>
 #pragma comment(lib, "dwmapi.lib")
 #endif
-#include <Windows.h>
 
 using namespace PL3DGE::Utilities;
 

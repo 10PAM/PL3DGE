@@ -10,6 +10,8 @@ namespace PL3DGE {
 		class Renderer {
 			// Shader methods
 		public:
+			GLFWwindow* window;
+
 			float cameraX, cameraY, cameraZ;
 			float cubeLocX, cubeLocY, cubeLocZ;
 
@@ -24,16 +26,15 @@ namespace PL3DGE {
 			float aspect;
 			glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
 
-			bool initialize();
+			bool initialize(GLFWwindow* window);
 
 			GLuint createShaderProgram(const char* vp, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* gp, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* gp, const char* fp);
-
 			GLuint getRenderScene();
 
-			void render(GLFWwindow* window, double currentTime);
+			void render(double currentTime);
 			void moveCamera(int positionX, int positionY, int positionZ);
 			void drawMesh(float* vertexPositions[]);
 		};

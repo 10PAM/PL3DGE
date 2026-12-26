@@ -26,7 +26,7 @@ int main() {
 
 	// Create renderer
 	PL3DGE::Rendering::Renderer renderer = PL3DGE::Rendering::Renderer();
-	if (!renderer.initialize()) {
+	if (!renderer.initialize(window.getWindow())) {
 		return -1;
 	}
 
@@ -59,7 +59,7 @@ int main() {
 
 	// Game Loop
 	while (!glfwWindowShouldClose(window.getWindow())) {
-		//renderer.render(getWindow(), glfwGetTime());
+		renderer.render(glfwGetTime());
 		glfwSwapBuffers(window.getWindow());
 		glfwPollEvents();
 	}
