@@ -15,7 +15,7 @@ namespace PL3DGE {
 				// Initialize GLFW window
 				bool initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle);
 				// Set GLFW window's icon
-				void setWindowIcon(GLFWwindow* window, const char* iconPath);
+				void setWindowIcon(const char* iconPath) const;
 				// GLFW window reference
 				GLFWwindow* getWindow();
 			};

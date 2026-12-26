@@ -1,4 +1,5 @@
 #include <windowing/windowing.h>
+#include <utilities/utilities.h>
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
 // STB Image
@@ -14,26 +15,18 @@
 #endif
 #include <Windows.h>
 
+using namespace PL3DGE::Utilities;
+
 namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
-			Window::Window() {}
-			Window::~Window() {}
 
-			void Window::setWindowIcon(GLFWwindow* window, const char* iconPath) {
-				GLFWimage images[1];
-
-				// Force 4 channels (RGBA) as required by GLFW
-				images[0].pixels = stbi_load(iconPath, &images[0].width, &images[0].height, 0, 4);
-
-				if (images[0].pixels) {
-					glfwSetWindowIcon(window, 1, images);
-					stbi_image_free(images[0].pixels);
-				}
+			Window::Window() {
+				this->window = nullptr;
 			}
 
-			GLFWwindow* Window::getWindow() {
-				return this->window;
+			Window::~Window() {
+				delete this->window;
 			}
 
 			bool Window::initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {
@@ -53,21 +46,39 @@ namespace PL3DGE {
 
 				// Set Dark Window Bar
 				#ifdef _WIN32
-								HWND hwnd = glfwGetWin32Window(this->window);
-								BOOL useDarkMode = TRUE;
+					HWND hwnd = glfwGetWin32Window(this->window);
+					BOOL useDarkMode = TRUE;
 
-								DwmSetWindowAttribute(hwnd, 20, &useDarkMode, sizeof(useDarkMode));
+					DwmSetWindowAttribute(hwnd, 20, &useDarkMode, sizeof(useDarkMode));
 
-								COLORREF titleBarColor = 0x00000000;
-								DwmSetWindowAttribute(hwnd, 35, &titleBarColor, sizeof(titleBarColor));
+					COLORREF titleBarColor = 0x00000000;
+					DwmSetWindowAttribute(hwnd, 35, &titleBarColor, sizeof(titleBarColor));
 				#endif
 
-				if (!this->window) {
+				if (!getWindow()) {
 					glfwTerminate();
 					return false;
 				}
 
+				glfwMakeContextCurrent(getWindow());
+
 				return true;
+			}
+
+			void Window::setWindowIcon(const char* iconPath) const {
+				GLFWimage images[1];
+
+				// Force 4 channels (RGBA) as required by GLFW
+				images[0].pixels = stbi_load(iconPath, &images[0].width, &images[0].height, 0, 4);
+
+				if (images[0].pixels) {
+					glfwSetWindowIcon(this->window, 1, images);
+					stbi_image_free(images[0].pixels);
+				}
+			}
+
+			GLFWwindow* Window::getWindow() {
+				return this->window;
 			}
 		}
 	}

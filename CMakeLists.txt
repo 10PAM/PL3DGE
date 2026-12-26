@@ -15,7 +15,7 @@ add_executable(PL3DGE
     "source/rendering/renderer.cpp" 
     "source/windowing/windowing.cpp"
     "neon-vista/source/world/initialize/initialize.cpp"
-)
+    "source/starter/PL3DGE.cpp")
 
 add_custom_command(TARGET PL3DGE POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

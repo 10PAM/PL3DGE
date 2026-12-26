@@ -1,6 +1,6 @@
 #include <utilities/utilities.h>
-#include <iostream>
 #include <glad/glad.h>
+#include <iostream>
 #include <malloc.h>
 #include <fstream>
 

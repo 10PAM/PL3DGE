@@ -16,44 +16,33 @@ using namespace PL3DGE::Utilities;
 namespace PL3DGE {
 	namespace Rendering {
 
-		Renderer* Renderer::initialize(const char* vertexShaderPath, const char* fragmentShaderPath) {
-			renderingProgram = createShaderProgram(vertexShaderPath, fragmentShaderPath);
-			cameraX = 0.0f; cameraY = 0.0f; cameraZ = 420.0f;
-			cubeLocX = 0.0f; cubeLocX = -2.0f; cubeLocZ = 0.0f;
+		bool Renderer::initialize() {
+			// Default shaders (fallbacK)
+			const char* fallbackVertexShader = "source/rendering/shaders/vertexShader.glsl";
+			const char* fallbackFragmentShader = "source/rendering/shaders/fragmentShader.glsl";
+			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
+			moveCamera(0, 0, 0);
+			glfwSwapInterval(1);
+			if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+				PL3DGE::Utilities::Logger::outLog("GLAD initialization failed!");
+				return false;
+			}
+			return true;
+		}
 
-			// Cube
-			float vertexPositions[108] = {
-				-1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f,
-				1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f,
-				-1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f,
-				1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, 1.0f,
-				-1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, 1.0f,
-				1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, -1.0f
-			};
-
-			// Generate + Bind: Arrays and Buffers
+		void Renderer::drawMesh(float* vertexPositions[]) {
 			glGenVertexArrays(1, vao);
 			glBindVertexArray(vao[0]);
 			glGenBuffers(numVBOs, vbo);
 
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
 			glBufferData(GL_ARRAY_BUFFER, sizeof(vertexPositions), vertexPositions, GL_STATIC_DRAW);
-
-			return this;
 		}
 
-		Renderer::Renderer() {
-
-		}
-
-		Renderer::~Renderer() {
-
+		void Renderer::moveCamera(int positionX, int positionY, int positionZ) {
+			this->cameraX = positionX;
+			this->cameraY = positionY;
+			this->cameraZ = positionZ;
 		}
 
 		// Initializes GLFW window
