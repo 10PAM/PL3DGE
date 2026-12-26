@@ -14,6 +14,8 @@ namespace PL3DGE {
 				void setWindowIcon(const char* iconPath) const;
 				// GLFW window reference
 				GLFWwindow* getWindow();
+				//GLFW window frame buffer size getter
+				void getFrameBufferSize(int* width, int* height);
 				// GLFW window closing checker
 				int shouldClose();
 				// GLFW window swap buffers method

@@ -16,15 +16,14 @@ namespace PL3DGE {
 		window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
 		// PL3DGE's renderer
 		renderer = PL3DGE::Rendering::Renderer();
-		if (!renderer.initialize(window.getWindow())) {
+		if (!renderer.initialize(&window)) {
 			return false;
 		}
 		return true;
 	}
 
 	// Executes PL3DGE's gameplay loop
-	void Motor::run()
-	{
+	void Motor::run() {
 		while (!window.shouldClose()) {
 			renderer.render(window.time());
 			window.swapBuffers();

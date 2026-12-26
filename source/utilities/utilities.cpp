@@ -36,9 +36,13 @@ namespace PL3DGE {
 				}
 			}
 
-
 			// General logging
 			void outLog(const char* logText) {
+				std::cout << logText << std::endl;
+			}
+
+			// Single float logging
+			void outLog(float logText) {
 				std::cout << logText << std::endl;
 			}
 		}

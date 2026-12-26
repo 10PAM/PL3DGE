@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include <rendering/renderer.h>
 #include <utilities/utilities.h>
+#include <windowing/windowing.h>
 #include <GLFW/glfw3.h>
 #include <GLM/glm.hpp>
 #include <GLM/fwd.hpp>
@@ -12,24 +13,29 @@
 #include <cmath>
 
 using namespace PL3DGE::Utilities;
+using namespace PL3DGE::Windowing;
 
 namespace PL3DGE {
 	namespace Rendering {
 		// Initializes PL3DGE
-		bool Renderer::initialize(GLFWwindow* window) {
+		bool Renderer::initialize(PL3DGE::Windowing::GLFW::Window* window) {
+			// Save PL3DGE window reference
 			this->window = window;
-			// Default shaders (fallbacK)
-			const char* fallbackVertexShader = "source/rendering/shaders/vertexShader.glsl";
-			const char* fallbackFragmentShader = "source/rendering/shaders/fragmentShader.glsl";
-			moveCamera(0, 0, 0);
-			glfwSwapInterval(1);
+			// Test GLAD
 			if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 				PL3DGE::Utilities::Logger::outLog("GLAD initialization failed!");
 				return false;
 			}
+			// Default shaders (fallbacK)
+			const char* fallbackVertexShader = "source/rendering/shaders/vertexShader.glsl";
+			const char* fallbackFragmentShader = "source/rendering/shaders/fragmentShader.glsl";
 			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
-			// Default window clear color (black)
+			// Default window clear color
 			glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+			// Default camera position
+			moveCamera(0, 0, 0);
+			// glfwSwapInterval => vsync: 0 = off; 1 = on;
+			glfwSwapInterval(1);
 			return true;
 		}
 
@@ -44,9 +50,9 @@ namespace PL3DGE {
 
 		// Move's the rendering camera to specified position
 		void Renderer::moveCamera(int positionX, int positionY, int positionZ) {
-			this->cameraX = positionX;
-			this->cameraY = positionY;
-			this->cameraZ = positionZ;
+			this->cameraPositionX = positionX;
+			this->cameraPositionY = positionY;
+			this->cameraPositionZ = positionZ;
 		}
 
 		// Initializes GLFW window
@@ -67,12 +73,12 @@ namespace PL3DGE {
 			pLoc = glGetUniformLocation(renderingProgram, "p_matrix");
 
 			// Build Perspective Matrix
-			glfwGetFramebufferSize(this->window, &width, &height);
+			window->getFrameBufferSize(&width, &height);
 			aspect = (float)width / (float)height;
 			pMat = glm::perspective(1.0472f, aspect, 0.1f, 1000.0f); // 1.0472 radians = 60 degrees
 
 			// build view Matrix, Model Matrix, and Model-View Matrix
-			vMat = glm::translate(glm::mat4(1.0f), glm::vec3(-cameraX, -cameraY, -cameraZ));
+			vMat = glm::translate(glm::mat4(1.0f), glm::vec3(-cameraPositionX, -cameraPositionY, -cameraPositionZ));
 
 			for (int i = 0; i < 24; ++i) {
 
@@ -103,7 +109,6 @@ namespace PL3DGE {
 				glEnable(GL_DEPTH_TEST);
 				glDepthFunc(GL_LEQUAL);
 				glDrawArrays(GL_TRIANGLES, 0, 36);
-
 			}
 		}
 
@@ -124,7 +129,16 @@ namespace PL3DGE {
 			glCompileShader(vShader);
 			glCompileShader(fShader);
 
+			while (glGetError() != GL_NO_ERROR); // testing
+
 			GLuint vfProgram = glCreateProgram();
+
+			GLenum error = glGetError(); // testing
+
+			if (vfProgram == 0 || error != GL_NO_ERROR) { // check testing
+				Logger::outLog("Shader program error?");
+			}
+
 			glAttachShader(vfProgram, vShader);
 			glAttachShader(vfProgram, fShader);
 			glLinkProgram(vfProgram);

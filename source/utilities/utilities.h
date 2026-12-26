@@ -14,6 +14,7 @@ namespace PL3DGE {
 			// Outputting logs
 			void printShaderLog(GLuint shader);
 			void outLog(const char* logText);
+			void outLog(float logText);
 			void printProgramLog(int prog);
 		}
 	}

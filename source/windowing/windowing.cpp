@@ -1,4 +1,3 @@
-#include <utilities/utilities.h>
 #include <windowing/windowing.h>
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
@@ -14,14 +13,12 @@
 #pragma comment(lib, "dwmapi.lib")
 #endif
 
-using namespace PL3DGE::Utilities;
-
 namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
 
 			// Initialize GLFW window
-			bool Window::initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {
+			bool Window::initialize(API renderAPI, WindowedMode windowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {
 
 				// Sets up GLFW Window
 				if (!glfwInit()) {
@@ -38,8 +35,11 @@ namespace PL3DGE {
 					glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 				}
 
-				//GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-				this->window = glfwCreateWindow(WindowResolutionX, WindowResolutionY, windowTitle, NULL, NULL);
+				GLFWmonitor* monitor = NULL;
+				if (windowMode == WindowedMode::FULLSCREEN) {
+					monitor = glfwGetPrimaryMonitor();
+				}
+				this->window = glfwCreateWindow(WindowResolutionX, WindowResolutionY, windowTitle, monitor, NULL);
 
 				// Set Dark Window Bar
 				#ifdef _WIN32
@@ -78,6 +78,12 @@ namespace PL3DGE {
 			// GLFW window reference
 			GLFWwindow* Window::getWindow() {
 				return this->window;
+			}
+
+			// Gets GLFW frame buffer size
+			void Window::getFrameBufferSize(int* width, int* height)
+			{
+				glfwGetFramebufferSize(this->window, width, height);
 			}
 
 			// GLFW window closing checker
