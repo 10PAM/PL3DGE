@@ -37,7 +37,7 @@ namespace PL3DGE {
 			glBindVertexArray(vao[0]);
 			glGenBuffers(numVBOs, vbo);
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
-			glBufferData(GL_ARRAY_BUFFER, sizeof(&vertexPositions), &vertexPositions, GL_STATIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, sizeof(*vertexPositions), *vertexPositions, GL_STATIC_DRAW);
 		}
 
 		void Renderer::moveCamera(int positionX, int positionY, int positionZ) {
