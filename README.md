@@ -10,7 +10,7 @@ PL3DGE is a general multipurpose 3D game engine made to be "lightweight" like it
 - Audio API: OpenAL (Open Audio Library)
 
 # AI Policy  
-As AI continues to expand exponentially, PL3DGE's pledge is to refrain from source development using AI, and strives for key development refraining from AI use and/or AI integration. Despite setbacks that may arise from this, Piceno strives to be a company that takes into consideration the true need for human software engineers when developing software.
+As AI continues to expand exponentially, PL3DGE's pledge is to refrain from source development using AI, and strives for key development refraining from complete AI use and/or AI integration via agentic coding. Despite setbacks that may arise from this, Piceno strives to be a company that takes into consideration the true need for human software engineers when developing software.
 
 # Running a Custom Game (game.cpp as entry point) via PL3DGE
 ```cpp
