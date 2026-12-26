@@ -9,13 +9,15 @@ PL3DGE is a general multipurpose 3D game engine made to be "lightweight" like it
 - Graphics API: OpenGL  
 - Audio API: OpenAL (Open Audio Library)
 
-# Running PL3DGE for Game (Example)
+# Running a Custom Game (game.cpp as entry point) via PL3DGE (Example)
 
 ```cpp
+// File: game.cpp
 #include <motor/PL3DGE.h>
 #include <utilities/enums.h>
 #include <initialize/initialize.h> // game initialization source
 
+// Entry point of PL3DGE and Custom Game's Linked Executable
 int main() {
 	// Initialize PL3DGE
 	PL3DGE::Motor pl3dge = PL3DGE::Motor();
