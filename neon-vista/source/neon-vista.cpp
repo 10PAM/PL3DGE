@@ -6,7 +6,7 @@
 
 #include <motor/PL3DGE.h>
 #include <utilities/enums.h>
-#include <initialize/initialize.h> // Neon Vista source
+#include <world/initialize/initialize.h> // Neon Vista source
 
 int main() {
 	// Initialize PL3DGE
@@ -21,7 +21,7 @@ int main() {
 	}
 
 	// Define PL3DGE properties
-	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
+	pl3dge.window.setWindowIcon("source/media/images/icons/neon-vista/neon-vista-icon.png");
 
 	// Start game via PL3DGE
 	pl3dge.run();

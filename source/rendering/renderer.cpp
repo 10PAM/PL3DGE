@@ -18,7 +18,6 @@ namespace PL3DGE {
 		// Initializes PL3DGE
 		bool Renderer::initialize(GLFWwindow* window) {
 			this->window = window;
-
 			// Default shaders (fallbacK)
 			const char* fallbackVertexShader = "source/rendering/shaders/vertexShader.glsl";
 			const char* fallbackFragmentShader = "source/rendering/shaders/fragmentShader.glsl";
@@ -29,6 +28,8 @@ namespace PL3DGE {
 				return false;
 			}
 			renderingProgram = createShaderProgram(fallbackVertexShader, fallbackFragmentShader);
+			// Default window clear color (black)
+			glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 			return true;
 		}
 
@@ -55,10 +56,8 @@ namespace PL3DGE {
 
 		// Render's a scene
 		void Renderer::render(double currentTime) {
-
 			// Clear Buffer Bits
-			glClear(GL_DEPTH_BUFFER_BIT);
-			glClear(GL_COLOR_BUFFER_BIT);
+			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 			// Use GL Program
 			glUseProgram(renderingProgram);
@@ -151,7 +150,6 @@ namespace PL3DGE {
 			return GLuint();
 		}
 
-		// Contains any OpenGL related helper methods
 		namespace OpenGL {
 			// Checks for OpenGL errors and returns true if an error is found
 			bool checkOpenGLError()
