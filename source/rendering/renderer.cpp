@@ -15,7 +15,7 @@ using namespace PL3DGE::Utilities;
 
 namespace PL3DGE {
 	namespace Rendering {
-
+		// Initializes PL3DGE
 		bool Renderer::initialize(GLFWwindow* window) {
 			this->window = window;
 
@@ -32,6 +32,7 @@ namespace PL3DGE {
 			return true;
 		}
 
+		// Draws a mesh using provided vertex positioning data
 		void Renderer::drawMesh(float* vertexPositions[]) {
 			glGenVertexArrays(1, vao);
 			glBindVertexArray(vao[0]);
@@ -40,6 +41,7 @@ namespace PL3DGE {
 			glBufferData(GL_ARRAY_BUFFER, sizeof(*vertexPositions), *vertexPositions, GL_STATIC_DRAW);
 		}
 
+		// Move's the rendering camera to specified position
 		void Renderer::moveCamera(int positionX, int positionY, int positionZ) {
 			this->cameraX = positionX;
 			this->cameraY = positionY;
@@ -51,6 +53,7 @@ namespace PL3DGE {
 			return this->renderingProgram;
 		}
 
+		// Render's a scene
 		void Renderer::render(double currentTime) {
 
 			// Clear Buffer Bits
@@ -105,8 +108,7 @@ namespace PL3DGE {
 			}
 		}
 
-		//namespace ShaderManager {
-			// Creates a shader program with vertex and fragment file path
+		// Creates a shader program using vertex path and fragment path
 		GLuint Renderer::createShaderProgram(const char* vertexPath, const char* fragmentPath) {
 			GLuint vShader = glCreateShader(GL_VERTEX_SHADER);
 			GLuint fShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -131,8 +133,6 @@ namespace PL3DGE {
 			return vfProgram;
 		}
 
-
-
 		// Create shader program with vertex, g?, and fragment shader files
 		GLuint Renderer::createShaderProgram(const char* vertexPath, const char* gp, const char* fragmentPath)
 		{
@@ -151,8 +151,9 @@ namespace PL3DGE {
 			return GLuint();
 		}
 
+		// Contains any OpenGL related helper methods
 		namespace OpenGL {
-			// Checks for OpenGL errors
+			// Checks for OpenGL errors and returns true if an error is found
 			bool checkOpenGLError()
 			{
 				bool foundError = false;

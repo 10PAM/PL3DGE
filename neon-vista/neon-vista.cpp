@@ -9,7 +9,7 @@
 #include <initialize/initialize.h> // Neon Vista source
 
 int main() {
-	// Create rendering window
+	// Initialize PL3DGE
 	PL3DGE::Motor pl3dge = PL3DGE::Motor();
 	if (!pl3dge.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
 		return -1;
@@ -23,6 +23,6 @@ int main() {
 	// Define PL3DGE properties
 	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
 
-	// Start game
+	// Start game via PL3DGE
 	pl3dge.run();
 }
