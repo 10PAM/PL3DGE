@@ -21,7 +21,7 @@ PL3DGE is a general multipurpose 3D game engine made to be "lightweight" like it
 int main() {
 	// Initialize PL3DGE
 	PL3DGE::Motor pl3dge = PL3DGE::Motor();
-	if (!pl3dge.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
+	if (!pl3dge.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Game Name")) {
 		return -1;
 	}
   
@@ -31,7 +31,7 @@ int main() {
 	}
 
 	// Define any PL3DGE properties
-	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
+	pl3dge.window.setWindowIcon("source/media/images/icons/game/game_icon.png");
 
 	// Start game via PL3DGE
 	pl3dge.run();
