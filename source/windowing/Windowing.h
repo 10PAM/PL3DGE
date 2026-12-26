@@ -6,10 +6,6 @@ namespace PL3DGE {
 		namespace GLFW {
 			class Window {
 			public:
-				// PL3DGE window default constructor
-				Window();
-				// PL3DGE window default destructor
-				~Window();
 				// PL3DGE window reference 
 				GLFWwindow* window;
 				// Initialize GLFW window

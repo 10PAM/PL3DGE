@@ -1,5 +1,4 @@
 #include <motor/PL3DGE.h>
-#include <motor/configs.h>
 #include <rendering/renderer.h>
 #include <windowing/windowing.h>
 #include <utilities/enums.h>

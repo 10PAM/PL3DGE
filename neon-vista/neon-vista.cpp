@@ -14,10 +14,15 @@ int main() {
 	if (!pl3dge.initialize(API::OPENGL, WindowedMode::WINDOWED, 1920, 1080, "Neon Vista")) {
 		return -1;
 	}
-	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
 
 	// Initialize Neon Vista's gameplay
 	if (!NeonVista::Core().initialize(&pl3dge)) {
 		return -1;
 	}
+
+	// Define PL3DGE properties
+	pl3dge.window.setWindowIcon("source/media/images/icons/pl3dge/PL3DGE_icon.png");
+
+	// Start game
+	pl3dge.run();
 }

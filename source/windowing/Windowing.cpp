@@ -20,16 +20,6 @@ namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
 
-			// PL3DGE window default destructor
-			Window::Window() {
-				this->window = nullptr;
-			}
-
-			// PL3DGE window reference 
-			Window::~Window() {
-				delete this->window;
-			}
-
 			// Initialize GLFW window
 			bool Window::initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle) {
 
@@ -108,7 +98,9 @@ namespace PL3DGE {
 
 			void Window::destroy() {
 				// Deallocate Memory
-				glfwDestroyWindow(this->window);
+				if (this->window != nullptr) {
+					glfwDestroyWindow(this->window);
+				}
 				glfwTerminate();
 			}
 		}
