@@ -20,7 +20,7 @@ int main() {
 		return -1;
 	}
 
-	// Define PL3DGE properties
+	// Custom window icon
 	pl3dge.window.setWindowIcon("source/media/images/icons/neon-vista/neon-vista-icon.png");
 
 	// Start game via PL3DGE
