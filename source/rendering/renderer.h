@@ -21,14 +21,14 @@ namespace PL3DGE {
 			GLuint vao[numVAOs];
 			// Vertex Buffer Objects
 			GLuint vbo[numVBOs];
-			// View Location, Projection Location
-			GLuint vLoc, pLoc;
+			// Model View Location, Projection Location
+			GLuint mvLoc, pLoc;
 			// Buffer Width, Buffer Height
 			int width, height;
 			// Aspect ratio
 			float aspect;
 			// GLM matrixes
-			glm::mat4 pMat, vMat, mMat, mvMat, transformMatrix, rotationMatrix;
+			glm::mat4 pMat, viewMatrix, mMat, mvMat, transformMatrix, rotationMatrix;
 			// Initialize renderer
 			bool initialize(PL3DGE::Windowing::GLFW::Window* window);
 			// Create shader program with vertex and fragmenet shaders
@@ -36,7 +36,7 @@ namespace PL3DGE {
 			GLuint createShaderProgram(const char* vp, const char* gp, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* fp);
 			GLuint createShaderProgram(const char* vp, const char* tCS, const char* tES, const char* gp, const char* fp);
-			GLuint getRenderScene();
+			GLuint getRenderingProgram();
 			// Render method
 			void render(double currentTime);
 			// Reposition camera

@@ -28,6 +28,6 @@ namespace NeonVista {
 		NeonVista::World::SceneOne scene_1 = NeonVista::World::SceneOne();
 		float* pointer_vertexPositions = scene_1.vertexPositions;
 		PL3DGE->renderer.drawMesh(&pointer_vertexPositions);
-		PL3DGE->renderer.moveCamera(0.0f, 0.0f, 420.0f);
+		// PL3DGE->renderer.moveCamera(0.0f, 0.0f, 420.0f);
 	}
 }
