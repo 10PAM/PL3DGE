@@ -1,5 +1,5 @@
 /*
-	Copyright 2026 - Piceno LLC
+	Copyright - Piceno LLC
 
 	About: Runs Neon Vista via PL3DGE
 */
