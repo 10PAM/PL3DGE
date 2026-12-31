@@ -37,6 +37,10 @@ namespace PL3DGE {
 			glDepthFunc(GL_LEQUAL);
 			// Default camera position
 			moveCamera(0.0f, 0.0f, 8.0f);
+			// Build Perspective Matrix
+			window->getFrameBufferSize(&window->width, &window->height);
+			window->aspect = (float)window->width / (float)window->height;
+			window->pMat = glm::perspective(1.0472f, window->aspect, 0.1f, 1000.0f); // 1.0472 radians = 60 degrees
 			// glfwSwapInterval => vsync: 0 = off; 1 = on;
 			glfwSwapInterval(1);
 			return true;
@@ -108,24 +112,18 @@ namespace PL3DGE {
 			mvLoc = glGetUniformLocation(renderingProgram, "v_matrix");
 			pLoc = glGetUniformLocation(renderingProgram, "p_matrix");
 
-			// Build Perspective Matrix
-			window->getFrameBufferSize(&width, &height);
-			aspect = (float)width / (float)height;
-			pMat = glm::perspective(1.0472f, aspect, 0.1f, 1000.0f); // 1.0472 radians = 60 degrees
-
 			// build view Matrix, Model Matrix, and Model-View Matrix
-			std::stack<glm::mat4> mvStack;
 			viewMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(-cameraPositionX, -cameraPositionY, -cameraPositionZ));
-			mvStack.push(viewMatrix);
+			modelViewStack.push(viewMatrix);
 
 			// pyramid (buffer 1)
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f)); // sun position
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(1.0f, 0.0f, 0.0f));
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f)); // sun position
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(1.0f, 0.0f, 0.0f));
 
-			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(mvStack.top()));
-			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(pMat));
+			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(modelViewStack.top()));
+			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(window->pMat));
 
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[1]);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, 0);
@@ -134,16 +132,16 @@ namespace PL3DGE {
 			glEnable(GL_DEPTH_TEST);
 			glDepthFunc(GL_LEQUAL);
 			glDrawArrays(GL_TRIANGLES, 0, 18);
-			mvStack.pop();
+			modelViewStack.pop();
 
 			// cube (buffer 0)
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(sin((float)currentTime * 4.0), 0.0f, cos((float)currentTime) * 4.0)); // sun position
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(0.0f, 1.0f, 0.0f)); // planet rotate
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(sin((float)currentTime * 4.0), 0.0f, cos((float)currentTime) * 4.0)); // sun position
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(0.0f, 1.0f, 0.0f)); // planet rotate
 
-			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(mvStack.top()));
-			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(pMat));
+			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(modelViewStack.top()));
+			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(window->pMat));
 
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, 0);
@@ -152,18 +150,17 @@ namespace PL3DGE {
 			glEnable(GL_DEPTH_TEST);
 			glDepthFunc(GL_LEQUAL);
 			glDrawArrays(GL_TRIANGLES, 0, 36);
-			mvStack.pop();
-
+			modelViewStack.pop();
 
 			// cube moon (buffer 0)
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, sin((float)currentTime)*2.0, cos((float)currentTime) * 2.0));
-			mvStack.push(mvStack.top());
-			mvStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(0.0f, 0.0f, 1.0f)); // moon rotate
-			mvStack.top() *= glm::scale(glm::mat4(1.0f), glm::vec3(0.25f, 0.25f, 0.25f)); // scale down
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, sin((float)currentTime)*2.0, cos((float)currentTime) * 2.0));
+			modelViewStack.push(modelViewStack.top());
+			modelViewStack.top() *= glm::rotate(glm::mat4(1.0f), (float)currentTime, glm::vec3(0.0f, 0.0f, 1.0f)); // moon rotate
+			modelViewStack.top() *= glm::scale(glm::mat4(1.0f), glm::vec3(0.25f, 0.25f, 0.25f)); // scale down
 
-			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(mvStack.top()));
-			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(pMat));
+			glUniformMatrix4fv(mvLoc, 1, GL_FALSE, glm::value_ptr(modelViewStack.top()));
+			glUniformMatrix4fv(pLoc, 1, GL_FALSE, glm::value_ptr(window->pMat));
 
 			glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, 0);
@@ -174,10 +171,10 @@ namespace PL3DGE {
 			glDrawArrays(GL_TRIANGLES, 0, 36);
 
 			// removes moon scale/rotation/position, planet position, sun position, and view matrices from stack
-			mvStack.pop();
-			mvStack.pop();
-			mvStack.pop();
-			mvStack.pop();
+			modelViewStack.pop();
+			modelViewStack.pop();
+			modelViewStack.pop();
+			modelViewStack.pop();
 		}
 
 		// Creates a shader program using vertex path and fragment path

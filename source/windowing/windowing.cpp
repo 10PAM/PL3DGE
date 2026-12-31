@@ -1,6 +1,12 @@
 #include <windowing/windowing.h>
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
+#include <GLM/glm.hpp>
+#include <GLM/fwd.hpp>
+#include <GLM/detail/qualifier.hpp>
+#include <glm/ext/matrix_clip_space.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 // STB Image
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb/stb_image.h>
@@ -59,6 +65,19 @@ namespace PL3DGE {
 
 				glfwMakeContextCurrent(getWindow());
 
+				glfwSetWindowUserPointer(getWindow(), this);
+
+				glfwSetWindowSizeCallback(window, [](GLFWwindow* win, int width, int height) {
+					auto* window = static_cast<Window*>(glfwGetWindowUserPointer(win));
+					if (window) {
+						window->aspect = (float)width / (float)height;
+						window->pMat = glm::perspective(1.0472f, window->aspect, 0.1f, 1000.0f);
+					}
+				});
+
+				glfwSetFramebufferSizeCallback(window, [](GLFWwindow* win, int width, int height) {
+					glViewport(0, 0, width, height);
+				});
 				return true;
 			}
 

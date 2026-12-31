@@ -1,6 +1,7 @@
 #pragma once
 #include <utilities/enums.h>
 #include <GLFW/glfw3.h>
+#include <GLM/glm.hpp>
 namespace PL3DGE {
 	namespace Windowing {
 		namespace GLFW {
@@ -12,6 +13,12 @@ namespace PL3DGE {
 				bool initialize(API renderAPI, WindowedMode WindowMode, int WindowResolutionX, int WindowResolutionY, const char* windowTitle);
 				// Set GLFW window's icon
 				void setWindowIcon(const char* iconPath) const;
+				// Buffer Width, Buffer Height
+				int width, height;
+				// Aspect ratio
+				float aspect;
+				// Perspective matrix
+				glm::mat4 pMat;
 				// GLFW window reference
 				GLFWwindow* getWindow();
 				//GLFW window frame buffer size getter

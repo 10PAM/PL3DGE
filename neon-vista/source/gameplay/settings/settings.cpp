@@ -1,1 +1,1 @@
-#pragma once
+#include <settings/settings.h>

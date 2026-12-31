@@ -2,6 +2,7 @@
 #include <glad/glad.h>
 #include <windowing/windowing.h>
 #include <GLM/glm.hpp>
+#include <stack>
 #define numVAOs 1
 #define numVBOs 2
 
@@ -23,12 +24,10 @@ namespace PL3DGE {
 			GLuint vbo[numVBOs];
 			// Model View Location, Projection Location
 			GLuint mvLoc, pLoc;
-			// Buffer Width, Buffer Height
-			int width, height;
-			// Aspect ratio
-			float aspect;
 			// GLM matrixes
-			glm::mat4 pMat, viewMatrix, mMat, mvMat, transformMatrix, rotationMatrix;
+			glm::mat4 viewMatrix, mMat, mvMat, transformMatrix, rotationMatrix;
+			// Model view Stack allocation
+			std::stack<glm::mat4> modelViewStack;
 			// Initialize renderer
 			bool initialize(PL3DGE::Windowing::GLFW::Window* window);
 			// Create shader program with vertex and fragmenet shaders
