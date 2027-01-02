@@ -1,4 +1,4 @@
-# PL3DGE (Piceno's Lightweight 3D Game Engine)
+# Piceno's Lightweight 3D Game Engine (PL3DGE)
 <img width="250" height="250" alt="PL3DGE_Icon" src="https://github.com/user-attachments/assets/116f1044-0e2b-477f-b2c8-37198c2bea82" />
 
 # About
